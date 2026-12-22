@@ -1,9 +1,14 @@
-
 # 🎮 Neural Tic Tac Toe AI
 
 A modern, responsive Tic Tac Toe game built with Vanilla JavaScript, HTML, and CSS.
 
 Neural Tic Tac Toe combines classic gameplay with intelligent local AI, optional AI-powered assistance, customizable themes, sound effects, and game statistics.
+
+## 🌐 Live Demo
+
+🎮 **[Play Neural Tic Tac Toe Online](https://mhmdkbyry908-art.github.io/neural-tic-tac-toe/)**
+
+[View Source Code on GitHub](https://github.com/mhmdkbyry908-art/neural-tic-tac-toe)
 
 ## ✨ Features
 
