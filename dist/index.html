@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Professional AI-powered Tic Tac Toe built with vanilla JavaScript ES modules">
+
+    <meta name="color-scheme" content="dark light">
+
+    <title>Neural Tic Tac Toe — AI</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon-ufU9vxpf.svg">
+
+    <!-- CSS Files -->
+  <script type="module" crossorigin src="/assets/index-B8N0Sg8x.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BOKfpVc-.css">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#board">Skip to board</a>
+
+    <div class="app">
+
+        <!-- HEADER -->
+        <header class="app-header">
+
+            <div class="brand">
+
+                <span class="brand-mark" aria-hidden="true">
+                    <span class="brand-x">✕</span>
+                    <span class="brand-o">◯</span>
+                </span>
+
+                <div class="brand-text">
+                    <h1>Neural <span class="accent">Tic&nbsp;Tac&nbsp;Toe</span></h1>
+
+                    <p class="tagline">
+                        Vanilla ES modules · AI gateway · zero frameworks
+                    </p>
+                </div>
+
+            </div>
+
+            <nav class="header-nav" aria-label="Application controls">
+
+                <button class="btn btn-ghost" id="btn-theme" type="button">
+                    Theme
+                </button>
+
+                <button class="btn btn-ghost" id="btn-sound" type="button" aria-pressed="true">
+                    Sound: on
+                </button>
+
+                <button class="btn btn-ghost" id="btn-stats" type="button">
+                    Statistics
+                </button>
+
+                <button class="btn btn-ghost" id="btn-settings" type="button">
+                    Settings
+                </button>
+
+            </nav>
+
+        </header>
+
+
+        <!-- MAIN -->
+        <main class="app-main">
+
+            <!-- GAME SECTION -->
+            <section class="card game-card" aria-label="Game">
+
+                <div class="game-head">
+
+                    <div class="turn" role="status" aria-live="polite">
+
+                        <span class="turn-dot" id="turn-dot"></span>
+
+                        <div class="turn-copy">
+
+                            <span class="turn-text" id="turn-text">
+                                Your turn
+                            </span>
+
+                            <span class="turn-hint" id="turn-hint">
+                                Arrows to move · Enter or Space to play · Esc to pause
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="chips">
+
+                        <span class="chip" id="mode-badge">
+                            vs AI · Medium
+                        </span>
+
+                        <span class="chip" id="symbol-badge">
+                            You: X · AI: O
+                        </span>
+
+                        <span class="chip chip-quiet" id="engine-badge">
+                            Engine: local
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GAME BOARD -->
+                <div class="board-area">
+
+                    <div class="board" id="board" role="grid" aria-label="Tic Tac Toe board, 3 by 3" aria-rowcount="3"
+                        aria-colcount="3">
+                    </div>
+
+                    <!-- PAUSE OVERLAY -->
+                    <div class="board-overlay" id="board-overlay" aria-hidden="true">
+
+                        <div class="overlay-card">
+
+                            <p class="overlay-title">Paused</p>
+
+                            <p class="overlay-text">
+                                The board is locked while the game is paused.
+                            </p>
+
+                            <button class="btn btn-primary" id="btn-overlay-resume" type="button">
+                                Resume
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GAME RESULT -->
+                <div class="result" id="result-panel" hidden>
+
+                    <div class="result-copy">
+
+                        <p class="result-title" id="result-title">
+                            Game over
+                        </p>
+
+                        <p class="result-detail" id="result-detail"></p>
+
+                    </div>
+
+                    <div class="result-actions">
+
+                        <button class="btn btn-primary" id="btn-play-again" type="button">
+                            Play again
+                        </button>
+
+                        <button class="btn" id="btn-result-new" type="button">
+                            New setup
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GAME CONTROLS -->
+                <div class="controls">
+
+                    <button class="btn btn-primary" id="btn-pause" type="button">
+                        Pause
+                    </button>
+
+                    <button class="btn" id="btn-restart" type="button">
+                        Restart
+                    </button>
+
+                    <button class="btn" id="btn-new" type="button">
+                        New game
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- SIDE PANEL -->
+            <aside class="side" aria-label="Assistant and statistics">
+
+                <!-- AI ASSISTANT -->
+                <section class="card side-card" id="assistant-panel" hidden aria-label="AI assistant">
+
+                    <header class="side-head">
+
+                        <h2>AI Assistant</h2>
+
+                        <p class="side-sub">
+                            Only runs when you ask. Nothing is sent automatically.
+                        </p>
+
+                    </header>
+
+                    <div class="assistant-actions">
+
+                        <button class="btn btn-assist" id="btn-suggest" type="button">
+                            Best move
+                        </button>
+
+                        <button class="btn btn-assist" id="btn-explain" type="button">
+                            Explain board
+                        </button>
+
+                        <button class="btn btn-assist" id="btn-probability" type="button">
+                            Win chance
+                        </button>
+
+                    </div>
+
+                    <div class="assistant-output" id="assistant-output" aria-live="polite">
+
+                        <p class="assist-note">
+                            Ask for a suggestion, an explanation or a win estimate.
+                        </p>
+
+                    </div>
+
+                    <p class="side-note" id="assistant-status" role="status">
+                    </p>
+
+                </section>
+
+
+                <!-- STATISTICS -->
+                <section class="card side-card" aria-label="Statistics">
+
+                    <header class="side-head">
+
+                        <h2>Statistics</h2>
+
+                        <p class="side-sub">
+                            Stored on this device.
+                        </p>
+
+                    </header>
+
+                    <div class="stat-grid">
+
+                        <div class="stat">
+                            <span class="stat-value" data-stat="wins">0</span>
+                            <span class="stat-label">Wins</span>
+                        </div>
+
+                        <div class="stat">
+                            <span class="stat-value" data-stat="losses">0</span>
+                            <span class="stat-label">Losses</span>
+                        </div>
+
+                        <div class="stat">
+                            <span class="stat-value" data-stat="draws">0</span>
+                            <span class="stat-label">Draws</span>
+                        </div>
+
+                        <div class="stat">
+                            <span class="stat-value" data-stat="total">0</span>
+                            <span class="stat-label">Games</span>
+                        </div>
+
+                    </div>
+
+                    <div class="stats-extra">
+
+                        <span class="winrate">
+                            Win rate:
+                            <strong>
+                                <span data-stat="winrate">0</span>%
+                            </strong>
+                        </span>
+
+                        <div class="meter" aria-hidden="true">
+                            <span class="meter-fill" data-stat-bar="winrate"></span>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </main>
+
+
+        <!-- NEW GAME DIALOG -->
+        <dialog class="dialog" id="newgame-dialog" aria-labelledby="newgame-title">
+
+            <form class="dialog-body" id="newgame-form">
+
+                <header class="dialog-head">
+
+                    <h2 id="newgame-title">New game</h2>
+
+                    <p>
+                        Pick a mode, a difficulty and your symbol.
+                        Preferences are saved automatically.
+                    </p>
+
+                </header>
+
+
+                <div class="newgame-layout">
+
+                    <div class="newgame-fields">
+
+                        <!-- GAME MODE -->
+                        <fieldset class="field">
+
+                            <legend>Mode</legend>
+
+                            <div class="choice-grid">
+
+                                <label class="choice">
+
+                                    <input type="radio" name="mode" value="ai" checked>
+
+                                    <span class="choice-body">
+                                        <span class="choice-title">vs AI</span>
+                                        <span class="choice-desc">
+                                            Play against the engine.
+                                        </span>
+                                    </span>
+
+                                </label>
+
+
+                                <label class="choice">
+
+                                    <input type="radio" name="mode" value="two">
+
+                                    <span class="choice-body">
+                                        <span class="choice-title">Two players</span>
+                                        <span class="choice-desc">
+                                            Share the board, no API calls.
+                                        </span>
+                                    </span>
+
+                                </label>
+
+
+                                <label class="choice">
+
+                                    <input type="radio" name="mode" value="practice">
+
+                                    <span class="choice-body">
+                                        <span class="choice-title">Practice</span>
+                                        <span class="choice-desc">
+                                            Play with optional coaching.
+                                        </span>
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                        </fieldset>
+
+
+                        <!-- DIFFICULTY -->
+                        <fieldset class="field" id="difficulty-fieldset">
+
+                            <legend>Difficulty</legend>
+
+                            <div class="choice-grid choice-grid-3">
+
+                                <label class="choice">
+
+                                    <input type="radio" name="difficulty" value="easy">
+
+                                    <span class="choice-body">
+                                        <span class="choice-title">Easy</span>
+                                        <span class="choice-desc">
+                                            Makes mistakes.
+                                        </span>
+                                    </span>
+
+                                </label>
+
+
+                                <label class="choice">
+
+                                    <input type="radio" name="difficulty" value="medium" checked>
+
+                                    <span class="choice-body">
+                                        <span class="choice-title">Medium</span>
+                                        <span class="choice-desc">
+                                            Blocks obvious threats.
+                                        </span>
+                                    </span>
+
+                                </label>
+
+
+                                <label class="choice">
+
+                                    <input type="radio" name="difficulty" value="hard">
+
+                                    <span class="choice-body">
+                                        <span class="choice-title">Hard</span>
+                                        <span class="choice-desc">
+                                            Optimal play, AI API first.
+                                        </span>
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                            <p class="field-note" id="difficulty-note" hidden>
+                                Difficulty applies to the AI modes only.
+                            </p>
+
+                        </fieldset>
+
+
+                        <!-- PLAYER SYMBOL -->
+                        <fieldset class="field">
+
+                            <legend>Your symbol</legend>
+
+                            <div class="choice-grid">
+
+                                <label class="choice">
+
+                                    <input type="radio" name="symbol" value="X" checked>
+
+                                    <span class="choice-body">
+                                        <span class="choice-title">X</span>
+                                        <span class="choice-desc">
+                                            Moves first.
+                                        </span>
+                                    </span>
+
+                                </label>
+
+
+                                <label class="choice">
+
+                                    <input type="radio" name="symbol" value="O">
+
+                                    <span class="choice-body">
+                                        <span class="choice-title">O</span>
+                                        <span class="choice-desc">
+                                            The opponent opens.
+                                        </span>
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                            <p class="field-note">
+                                X always moves first.
+                                The AI or the second player receives the opposite symbol.
+                            </p>
+
+                        </fieldset>
+
+                    </div>
+
+
+                    <!-- GAME PREVIEW -->
+                    <aside class="newgame-preview" aria-hidden="true">
+
+                        <div class="demo-board" id="demo-board"></div>
+
+                        <p class="demo-caption">Preview</p>
+
+                    </aside>
+
+                </div>
+
+
+                <footer class="dialog-actions">
+
+                    <button class="btn" id="btn-cancel-newgame" type="button">
+                        Cancel
+                    </button>
+
+                    <button class="btn btn-primary" type="submit">
+                        Start game
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </dialog>
+
+
+        <!-- SETTINGS DIALOG -->
+        <dialog class="dialog" id="settings-dialog" aria-labelledby="settings-title">
+
+            <form class="dialog-body" id="settings-form">
+
+                <header class="dialog-head">
+
+                    <h2 id="settings-title">Settings</h2>
+
+                    <p>Theme, sound and AI API usage.</p>
+
+                </header>
+
+
+                <!-- THEMES -->
+                <fieldset class="field">
+
+                    <legend>Color theme</legend>
+
+                    <div class="theme-grid" id="theme-options"></div>
+
+                </fieldset>
+
+
+                <!-- SOUND -->
+                <label class="switch" for="sound-checkbox">
+
+                    <input type="checkbox" id="sound-checkbox" checked>
+
+                    <span class="switch-track" aria-hidden="true">
+                        <span class="switch-thumb"></span>
+                    </span>
+
+                    <span class="switch-label">Sound effects</span>
+
+                </label>
+
+
+                <!-- API SETTINGS -->
+                <section class="field">
+
+                    <h3 class="field-title">AI API usage</h3>
+
+                    <p class="field-note" id="api-usage-text">
+                        Loading...
+                    </p>
+
+                    <p class="field-note field-warn">
+                        API usage limits are enforced in the browser.
+                        Never put a private API token in public front-end code.
+                    </p>
+
+                    <button class="btn" id="btn-reset-api" type="button">
+                        Reset request counter
+                    </button>
+
+                </section>
+
+
+                <!-- RESET STATISTICS -->
+                <section class="field">
+
+                    <h3 class="field-title">Statistics</h3>
+
+                    <p class="field-note">
+                        Wins, losses and draws are stored locally.
+                    </p>
+
+                    <button class="btn btn-danger" id="btn-reset-stats" type="button">
+                        Reset statistics
+                    </button>
+
+                </section>
+
+
+                <footer class="dialog-actions">
+
+                    <button class="btn btn-primary" id="btn-close-settings" type="button">
+                        Done
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </dialog>
+
+
+        <!-- STATISTICS DIALOG -->
+        <dialog class="dialog" id="stats-dialog" aria-labelledby="stats-title">
+
+            <form class="dialog-body" id="stats-form">
+
+                <header class="dialog-head">
+
+                    <h2 id="stats-title">Statistics</h2>
+
+                    <p>Lifetime results for this browser profile.</p>
+
+                </header>
+
+
+                <div class="stat-grid stat-grid-lg">
+
+                    <div class="stat">
+                        <span class="stat-value" data-stat="wins">0</span>
+                        <span class="stat-label">Wins</span>
+                    </div>
+
+                    <div class="stat">
+                        <span class="stat-value" data-stat="losses">0</span>
+                        <span class="stat-label">Losses</span>
+                    </div>
+
+                    <div class="stat">
+                        <span class="stat-value" data-stat="draws">0</span>
+                        <span class="stat-label">Draws</span>
+                    </div>
+
+                    <div class="stat">
+                        <span class="stat-value" data-stat="total">0</span>
+                        <span class="stat-label">Games</span>
+                    </div>
+
+                </div>
+
+
+                <div class="stats-extra">
+
+                    <span class="winrate">
+                        Win rate:
+                        <strong>
+                            <span data-stat="winrate">0</span>%
+                        </strong>
+                    </span>
+
+                    <div class="meter" aria-hidden="true">
+                        <span class="meter-fill" data-stat-bar="winrate"></span>
+                    </div>
+
+                </div>
+
+
+                <p class="field-note">
+                    A finished game is counted exactly once.
+                    Restarting a finished game never duplicates a result.
+                </p>
+
+
+                <footer class="dialog-actions">
+
+                    <button class="btn btn-primary" id="btn-close-stats" type="button">
+                        Close
+                    </button>
+
+                </footer>
+
+            </form>
+
+        </dialog>
+
+
+        <!-- NOTIFICATION AREA -->
+        <div class="toast-region" id="toast-region" aria-live="polite">
+        </div>
+
+    </div>
+
+
+    <!-- MAIN JAVASCRIPT -->
+
+</body>
+
+</html>

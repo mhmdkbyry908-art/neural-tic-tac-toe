@@ -1,0 +1,168 @@
+
+/* =========================================
+   RESPONSIVE.CSS
+   Tablet and mobile adaptations
+========================================= */
+
+
+/* ---------- Laptop and smaller screens ---------- */
+
+@media (max-width: 1040px) {
+
+    .app-main {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .side {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+}
+
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 760px) {
+
+    .newgame-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .newgame-preview {
+        display: none;
+    }
+
+    .turn-hint {
+        display: none;
+    }
+
+    .header-nav {
+        width: 100%;
+    }
+
+    .chips {
+        justify-content: flex-start;
+    }
+
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 560px) {
+
+    .app {
+        padding: 0.85rem;
+        gap: 1rem;
+    }
+
+    .card {
+        padding: 1rem;
+        border-radius: 18px;
+    }
+
+    .board-area {
+        width: min(100%, 360px);
+    }
+
+    .btn {
+        padding: 0.6rem 0.95rem;
+        font-size: 0.84rem;
+    }
+
+    .controls .btn {
+        flex: 1 1 auto;
+    }
+
+    .result {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .result-actions .btn {
+        flex: 1 1 auto;
+    }
+
+    .dialog {
+        width: calc(100vw - 1rem);
+        max-width: calc(100vw - 1rem);
+    }
+
+    .dialog-body {
+        max-height: 90vh;
+        padding: 1rem;
+        border-radius: 18px;
+    }
+
+    .dialog-actions {
+        justify-content: stretch;
+    }
+
+}
+
+
+/* ---------- Small phones ---------- */
+
+@media (max-width: 380px) {
+
+    .brand-mark {
+        width: 40px;
+        height: 40px;
+    }
+
+    .brand-text h1 {
+        font-size: 1rem;
+    }
+
+    .header-nav {
+        gap: 0.35rem;
+    }
+
+    .header-nav .btn {
+        padding: 0.55rem 0.7rem;
+        font-size: 0.75rem;
+    }
+
+    .board {
+        gap: 0.4rem;
+    }
+
+    .cell {
+        border-radius: 10px;
+        font-size: 2.5rem;
+    }
+
+    .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ---------- Very small screens ---------- */
+
+@media (max-width: 320px) {
+
+    .app {
+        padding: 0.6rem;
+    }
+
+    .card {
+        padding: 0.75rem;
+    }
+
+    .brand {
+        gap: 0.5rem;
+    }
+
+    .controls {
+        gap: 0.35rem;
+    }
+
+    .controls .btn {
+        font-size: 0.75rem;
+        padding: 0.55rem 0.6rem;
+    }
+
+}

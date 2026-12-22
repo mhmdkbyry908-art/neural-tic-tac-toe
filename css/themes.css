@@ -1,0 +1,218 @@
+
+/* =========================================
+   THEMES.CSS
+   Coordinated color schemes
+========================================= */
+
+:root {
+    color-scheme: dark;
+
+    /* Typography */
+    --font-sans: "Inter", "Segoe UI", system-ui, -apple-system,
+        "Helvetica Neue", Arial, sans-serif;
+
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono",
+        Menlo, Consolas, monospace;
+
+    /* Shape */
+    --radius-lg: 22px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+
+    /* Midnight - Default Theme */
+    --bg: #060a15;
+    --bg-image:
+        radial-gradient(1100px 620px at 12% -8%, rgba(94, 234, 212, 0.13), transparent 62%),
+        radial-gradient(900px 600px at 92% 6%, rgba(129, 140, 248, 0.16), transparent 60%);
+
+    --panel: rgba(17, 26, 48, 0.74);
+    --panel-solid: #0e1730;
+    --panel-border: rgba(148, 163, 184, 0.16);
+
+    --text: #e8eefc;
+    --text-muted: #93a3c0;
+
+    --accent: #5eead4;
+    --accent-2: #818cf8;
+    --accent-contrast: #04211d;
+
+    --x: #5eead4;
+    --o: #fb7185;
+
+    --x-soft: rgba(94, 234, 212, 0.14);
+    --o-soft: rgba(251, 113, 133, 0.14);
+    --win-soft: rgba(94, 234, 212, 0.16);
+
+    --glow: rgba(94, 234, 212, 0.28);
+    --danger: #f87171;
+
+    --cell-bg: rgba(148, 163, 184, 0.07);
+    --cell-bg-hover: rgba(148, 163, 184, 0.15);
+
+    --overlay: rgba(4, 9, 20, 0.72);
+    --shadow: 0 34px 80px -34px rgba(2, 6, 23, 0.95);
+}
+
+
+/* =========================================
+   Aurora Theme
+========================================= */
+
+html[data-theme="aurora"] {
+    color-scheme: dark;
+
+    --bg: #0a0820;
+    --bg-image:
+        radial-gradient(1000px 620px at 10% -10%, rgba(167, 139, 250, 0.18), transparent 60%),
+        radial-gradient(900px 600px at 95% 10%, rgba(52, 211, 153, 0.12), transparent 58%);
+
+    --panel: rgba(24, 18, 48, 0.74);
+    --panel-solid: #150f2c;
+    --panel-border: rgba(167, 139, 250, 0.18);
+
+    --text: #ece9ff;
+    --text-muted: #a9a2cc;
+
+    --accent: #a78bfa;
+    --accent-2: #34d399;
+    --accent-contrast: #14092c;
+
+    --x: #34d399;
+    --o: #a78bfa;
+
+    --x-soft: rgba(52, 211, 153, 0.14);
+    --o-soft: rgba(167, 139, 250, 0.16);
+    --win-soft: rgba(52, 211, 153, 0.16);
+
+    --glow: rgba(167, 139, 250, 0.28);
+    --danger: #fb7185;
+
+    --cell-bg: rgba(167, 139, 250, 0.08);
+    --cell-bg-hover: rgba(167, 139, 250, 0.16);
+
+    --overlay: rgba(8, 5, 24, 0.74);
+    --shadow: 0 34px 80px -34px rgba(6, 3, 20, 0.95);
+}
+
+
+/* =========================================
+   Ember Theme
+========================================= */
+
+html[data-theme="ember"] {
+    color-scheme: dark;
+
+    --bg: #130b09;
+    --bg-image:
+        radial-gradient(1000px 620px at 12% -8%, rgba(251, 146, 60, 0.16), transparent 60%),
+        radial-gradient(900px 600px at 90% 8%, rgba(244, 63, 94, 0.14), transparent 58%);
+
+    --panel: rgba(34, 21, 17, 0.76);
+    --panel-solid: #1c110e;
+    --panel-border: rgba(251, 146, 60, 0.18);
+
+    --text: #f8ece6;
+    --text-muted: #b99a8c;
+
+    --accent: #fb923c;
+    --accent-2: #f43f5e;
+    --accent-contrast: #2a1105;
+
+    --x: #fb923c;
+    --o: #f43f5e;
+
+    --x-soft: rgba(251, 146, 60, 0.14);
+    --o-soft: rgba(244, 63, 94, 0.14);
+    --win-soft: rgba(251, 146, 60, 0.16);
+
+    --glow: rgba(251, 146, 60, 0.26);
+    --danger: #fb7185;
+
+    --cell-bg: rgba(251, 146, 60, 0.07);
+    --cell-bg-hover: rgba(251, 146, 60, 0.15);
+
+    --overlay: rgba(12, 6, 4, 0.74);
+    --shadow: 0 34px 80px -34px rgba(20, 6, 2, 0.95);
+}
+
+
+/* =========================================
+   Tide Theme
+========================================= */
+
+html[data-theme="tide"] {
+    color-scheme: dark;
+
+    --bg: #05131c;
+    --bg-image:
+        radial-gradient(1000px 620px at 10% -10%, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(900px 600px at 92% 8%, rgba(251, 191, 36, 0.1), transparent 58%);
+
+    --panel: rgba(11, 36, 50, 0.76);
+    --panel-solid: #0a2230;
+    --panel-border: rgba(56, 189, 248, 0.2);
+
+    --text: #e6f6ff;
+    --text-muted: #8fb3c4;
+
+    --accent: #38bdf8;
+    --accent-2: #fbbf24;
+    --accent-contrast: #04202e;
+
+    --x: #38bdf8;
+    --o: #fbbf24;
+
+    --x-soft: rgba(56, 189, 248, 0.14);
+    --o-soft: rgba(251, 191, 36, 0.14);
+    --win-soft: rgba(56, 189, 248, 0.16);
+
+    --glow: rgba(56, 189, 248, 0.26);
+    --danger: #fb7185;
+
+    --cell-bg: rgba(56, 189, 248, 0.07);
+    --cell-bg-hover: rgba(56, 189, 248, 0.15);
+
+    --overlay: rgba(3, 12, 18, 0.74);
+    --shadow: 0 34px 80px -34px rgba(2, 10, 16, 0.95);
+}
+
+
+/* =========================================
+   Daylight Theme
+========================================= */
+
+html[data-theme="daylight"] {
+    color-scheme: light;
+
+    --bg: #eef2fb;
+    --bg-image:
+        radial-gradient(1000px 620px at 8% -12%, rgba(37, 99, 235, 0.12), transparent 60%),
+        radial-gradient(900px 600px at 95% 6%, rgba(225, 29, 72, 0.08), transparent 58%);
+
+    --panel: rgba(255, 255, 255, 0.88);
+    --panel-solid: #ffffff;
+    --panel-border: rgba(15, 23, 42, 0.1);
+
+    --text: #0f172a;
+    --text-muted: #5b6b86;
+
+    --accent: #2563eb;
+    --accent-2: #e11d48;
+    --accent-contrast: #ffffff;
+
+    --x: #2563eb;
+    --o: #e11d48;
+
+    --x-soft: rgba(37, 99, 235, 0.12);
+    --o-soft: rgba(225, 29, 72, 0.12);
+    --win-soft: rgba(37, 99, 235, 0.14);
+
+    --glow: rgba(37, 99, 235, 0.22);
+    --danger: #dc2626;
+
+    --cell-bg: rgba(15, 23, 42, 0.04);
+    --cell-bg-hover: rgba(15, 23, 42, 0.09);
+
+    --overlay: rgba(255, 255, 255, 0.78);
+    --shadow: 0 30px 60px -28px rgba(15, 23, 42, 0.28);
+}

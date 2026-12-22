@@ -1,0 +1,228 @@
+
+/* =========================================
+   ANIMATIONS.CSS
+   Motion and interaction effects
+========================================= */
+
+/* ---------- Mark drawing ---------- */
+
+.mark line,
+.mark circle {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: mark-draw 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.mark-x line:nth-child(2) {
+    animation-delay: 0.11s;
+}
+
+@keyframes mark-draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+
+/* ---------- Win state ---------- */
+
+.cell.is-win {
+    animation: win-pulse 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes win-pulse {
+    from {
+        transform: scale(1);
+        box-shadow: 0 0 24px -12px var(--glow);
+    }
+
+    to {
+        transform: scale(1.03);
+        box-shadow: 0 0 40px -8px var(--glow);
+    }
+}
+
+.board[data-result="win"] {
+    animation: board-win 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes board-win {
+    0% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.025);
+        box-shadow: 0 0 60px -18px var(--glow);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* ---------- Defeat ---------- */
+
+.board[data-result="loss"] {
+    animation: board-defeat 0.5s ease;
+}
+
+@keyframes board-defeat {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-5px);
+    }
+
+    40% {
+        transform: translateX(5px);
+    }
+
+    60% {
+        transform: translateX(-3px);
+    }
+
+    80% {
+        transform: translateX(3px);
+    }
+}
+
+
+/* ---------- Draw ---------- */
+
+.board[data-result="draw"] {
+    animation: board-draw 0.7s ease;
+}
+
+@keyframes board-draw {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.72;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+
+/* ---------- AI hint ---------- */
+
+.cell.is-hint {
+    animation: hint-pulse 1.15s ease-in-out 3;
+}
+
+@keyframes hint-pulse {
+    0%,
+    100% {
+        box-shadow:
+            inset 0 0 0 2px var(--accent),
+            0 0 22px -12px var(--glow);
+    }
+
+    50% {
+        box-shadow:
+            inset 0 0 0 2px var(--accent),
+            0 0 34px -8px var(--glow);
+    }
+}
+
+
+/* ---------- Result bar ---------- */
+
+.result:not([hidden]) {
+    animation: rise-in 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ---------- Dialogs ---------- */
+
+dialog[open] {
+    animation: dialog-in 0.26s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+dialog[open]::backdrop {
+    animation: backdrop-in 0.26s ease both;
+}
+
+@keyframes dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes backdrop-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* ---------- Toast ---------- */
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes toast-out {
+    to {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .mark line,
+    .mark circle {
+        stroke-dashoffset: 0;
+    }
+}

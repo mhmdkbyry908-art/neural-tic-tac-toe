@@ -1,0 +1,1 @@
+Explains why no binary audio files are shipped. Needed so the folder exists in the delivered structure and reviewers immediately understand the design choice.
